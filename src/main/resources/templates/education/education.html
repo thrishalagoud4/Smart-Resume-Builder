@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Education Details | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .education-container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .education-container h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .education-card {
+            background: #ffffff;
+            padding: 30px;
+            margin-top: 25px;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .education-card textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .education-card textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .saved-education {
+            background: #ffffff;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #e5eaf2;
+            border-radius: 10px;
+        }
+
+        .saved-education h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .saved-education p {
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .section-heading {
+            color: #172554;
+            margin-top: 35px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">ResumeBuilder.</div>
+
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+
+    </nav>
+
+    <div class="education-container">
+
+        <h1>Education Details</h1>
+
+        <p class="subtitle">
+            Add your academic qualifications to your resume.
+        </p>
+
+        <!-- EDUCATION FORM -->
+
+        <div class="education-card">
+
+            <form th:action="@{/resume/{resumeId}/education/save(resumeId=${resume.resumeId})}"
+                  th:object="${education}"
+                  method="post">
+
+                <!-- Hidden Education ID -->
+                <input type="hidden" th:field="*{educationId}">
+
+                <div class="form-group">
+
+                    <label>Degree / Qualification</label>
+
+                    <input type="text"
+                           th:field="*{degree}"
+                           placeholder="Example: B.Tech, Intermediate, SSC"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Institution Name</label>
+
+                    <input type="text"
+                           th:field="*{institution}"
+                           placeholder="Enter college or school name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Location</label>
+
+                    <input type="text"
+                           th:field="*{location}"
+                           placeholder="Enter institution location">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Start Year</label>
+
+                    <input type="text"
+                           th:field="*{startYear}"
+                           placeholder="Example: 2022">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>End Year</label>
+
+                    <input type="text"
+                           th:field="*{endYear}"
+                           placeholder="Example: 2026">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description / Grade</label>
+
+                    <textarea th:field="*{description}"
+                              rows="4"
+                              placeholder="Enter percentage, CGPA or achievements"></textarea>
+
+                </div>
+
+                <!-- Dynamic Submit Button -->
+
+                <button type="submit"
+                        class="btn"
+                        th:text="${education.educationId > 0} ? 'Update Education' : 'Add Education'">
+                    Add Education
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- SAVED EDUCATION DETAILS -->
+
+        <h2 class="section-heading">Saved Education Details</h2>
+
+        <div th:if="${#lists.isEmpty(educationList)}">
+
+            <p class="subtitle">
+                No education details added yet.
+            </p>
+
+        </div>
+
+        <div th:each="item : ${educationList}"
+             class="saved-education">
+
+            <h3 th:text="${item.degree}"></h3>
+
+            <p th:text="${item.institution}"></p>
+
+            <p th:text="${item.location}"></p>
+
+            <p>
+                <span th:text="${item.startYear}"></span>
+                -
+                <span th:text="${item.endYear}"></span>
+            </p>
+
+            <p th:text="${item.description}"></p>
+
+            <!-- Edit Education Button -->
+
+            <a th:href="@{/resume/{resumeId}/education/edit/{educationId}
+                (resumeId=${resume.resumeId}, educationId=${item.educationId})}"
+               class="edit-btn">
+                Edit Education
+            </a>
+
+        </div>
+
+        <!-- CONTINUE BUTTON -->
+
+        <a th:href="@{/resume/{resumeId}/experience(resumeId=${resume.resumeId})}"
+           class="next-btn">
+            Continue to Experience →
+        </a>
+
+    </div>
+
+</body>
+
+</html>

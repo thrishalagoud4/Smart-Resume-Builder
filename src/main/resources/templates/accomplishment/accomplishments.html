@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accomplishments | Smart Resume Builder</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .accomplishment-container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        .accomplishment-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .edit-btn {
+            background: #0f766e;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .saved-item {
+            padding: 18px;
+            margin-top: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .saved-item h3 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        .saved-item p {
+            color: #475569;
+            white-space: pre-line;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="accomplishment-container">
+
+    <h2 th:text="${accomplishment.accomplishmentId > 0}
+        ? 'Edit Accomplishment' : 'Add Accomplishments'">
+        Add Accomplishments
+    </h2>
+
+    <form th:action="@{/resume/{id}/accomplishments/save(id=${resume.resumeId})}"
+          th:object="${accomplishment}"
+          method="post">
+
+        <input type="hidden" th:field="*{accomplishmentId}">
+
+        <div class="form-group">
+            <label>Accomplishment Title</label>
+            <input type="text"
+                   th:field="*{accomplishmentTitle}"
+                   placeholder="Example: Hackathon Winner"
+                   maxlength="500"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea th:field="*{accomplishmentDescription}"
+                      placeholder="Describe your achievement, award, recognition or milestone..."
+                      maxlength="2000"></textarea>
+        </div>
+
+        <button type="submit" class="btn"
+                th:text="${accomplishment.accomplishmentId > 0}
+                ? 'Update Accomplishment' : 'Save Accomplishment'">
+            Save Accomplishment
+        </button>
+
+    </form>
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+    <h2>Saved Accomplishments</h2>
+
+    <div th:if="${#lists.isEmpty(accomplishmentList)}">
+        <p>No accomplishments added yet.</p>
+    </div>
+
+    <div th:each="item : ${accomplishmentList}" class="saved-item">
+
+        <h3 th:text="${item.accomplishmentTitle}"></h3>
+
+        <p th:if="${item.accomplishmentDescription != null
+                   and !#strings.isEmpty(item.accomplishmentDescription)}"
+           th:text="${item.accomplishmentDescription}"></p>
+
+        <div class="action-buttons">
+
+            <a class="btn edit-btn"
+               th:href="@{/resume/{rid}/accomplishments/edit/{aid}
+               (rid=${resume.resumeId}, aid=${item.accomplishmentId})}">
+                Edit
+            </a>
+
+            <form th:action="@{/resume/{rid}/accomplishments/delete/{aid}
+                  (rid=${resume.resumeId}, aid=${item.accomplishmentId})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this accomplishment?');">
+
+                <button type="submit" class="btn delete-btn">Delete</button>
+            </form>
+
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a class="btn" th:href="@{/my-resumes}">Back to My Resumes</a>
+
+        <a class="btn"
+           th:href="@{/resume/preview/{id}(id=${resume.resumeId})}">
+            Preview Resume
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

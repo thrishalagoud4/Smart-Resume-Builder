@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #e5e7eb;
+            font-family: "Times New Roman", Times, serif;
+            color: #000;
+        }
+
+        .resume-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: auto;
+            padding: 14mm 18mm;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 23px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0 0 4px;
+        }
+
+        .contact-info {
+            font-size: 11.5px;
+            line-height: 1.25;
+        }
+
+        .contact-info a,
+        .project-links a {
+            color: black;
+            text-decoration: underline;
+        }
+
+        /* COMMON SECTION */
+        .section {
+            margin-bottom: 8px;
+        }
+
+        .section h2 {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid black;
+            padding-bottom: 2px;
+            margin: 0 0 5px;
+        }
+
+        .section p {
+            font-size: 11.5px;
+            line-height: 1.2;
+            margin: 1px 0;
+        }
+
+        .section h3 {
+            font-size: 12px;
+            margin: 1px 0;
+            font-weight: bold;
+        }
+
+        /* EDUCATION */
+        .education-item {
+            margin-bottom: 5px;
+        }
+
+        .education-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .education-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .education-left h3 {
+            font-size: 12px;
+            margin: 1px 0;
+        }
+
+        .education-left p {
+            font-size: 11.5px;
+            margin: 1px 0;
+        }
+
+        .education-right {
+            min-width: 115px;
+            text-align: right;
+        }
+
+        .education-right p {
+            font-size: 11px;
+            margin: 1px 0;
+        }
+
+        .education-years {
+            font-weight: bold;
+        }
+
+        /* EXPERIENCE */
+        .experience-item {
+            margin-bottom: 5px;
+        }
+
+        .experience-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .experience-dates {
+            white-space: nowrap;
+            font-size: 11px;
+        }
+
+        .sub-details {
+            font-size: 11px;
+        }
+
+        /* PROJECTS */
+        .project-item {
+            margin-bottom: 5px;
+        }
+
+        .project-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 8px;
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
+
+        .technologies {
+            font-size: 11px;
+            font-style: italic;
+            margin: 1px 0;
+        }
+
+        .project-description {
+            white-space: pre-line;
+        }
+
+        /* TECHNICAL SKILLS */
+        .skill-category {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 2px;
+            font-size: 11.5px;
+            line-height: 1.2;
+        }
+
+        .skill-category strong {
+            min-width: 140px;
+        }
+
+        .skill-category span {
+            flex: 1;
+        }
+
+        /* CERTIFICATIONS */
+        .certification-item {
+            margin-bottom: 3px;
+        }
+
+        .certification-item p {
+            font-size: 11.5px;
+            margin: 2px 0;
+            line-height: 1.2;
+        }
+
+        /* ACCOMPLISHMENTS */
+        .accomplishment-item {
+            margin-bottom: 4px;
+            font-size: 11.5px;
+            line-height: 1.2;
+        }
+
+        .accomplishment-item h3 {
+            margin: 1px 0;
+        }
+
+        .accomplishment-item p {
+            white-space: pre-line;
+        }
+
+        /* BUTTONS */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px auto;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 4px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .action-buttons a:hover,
+        .action-buttons button:hover {
+            background: #1d4ed8;
+        }
+
+        /* PRINT */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .resume-container {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                padding: 14mm 18mm;
+                box-shadow: none;
+            }
+
+            .action-buttons {
+                display: none;
+            }
+
+            a {
+                color: black !important;
+            }
+        }
+
+        /* MOBILE */
+        @media screen and (max-width: 800px) {
+            body {
+                padding: 5px;
+            }
+
+            .resume-container {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .education-heading,
+            .experience-heading,
+            .project-heading {
+                flex-wrap: wrap;
+            }
+
+            .skill-category {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <!-- PERSONAL INFORMATION -->
+    <div class="header">
+
+        <h1 th:text="${resume.fullName}">Full Name</h1>
+
+        <div class="contact-info">
+
+            <span th:if="${resume.email != null}"
+                  th:text="${resume.email}"></span>
+
+            <span th:if="${resume.phone != null}">
+                | <span th:text="${resume.phone}"></span>
+            </span>
+
+            <span th:if="${resume.address != null}">
+                | <span th:text="${resume.address}"></span>
+            </span>
+
+            <br>
+
+            <a th:if="${resume.linkedIn != null and !#strings.isEmpty(resume.linkedIn)}"
+               th:href="${resume.linkedIn}" target="_blank">
+                LinkedIn
+            </a>
+
+            <span th:if="${resume.linkedIn != null and resume.github != null}">
+                |
+            </span>
+
+            <a th:if="${resume.github != null and !#strings.isEmpty(resume.github)}"
+               th:href="${resume.github}" target="_blank">
+                GitHub
+            </a>
+
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <section class="section"
+             th:if="${resume.careerObjective != null and !#strings.isEmpty(resume.careerObjective)}">
+
+        <h2>Summary</h2>
+
+        <p th:text="${resume.careerObjective}"></p>
+
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(educationList)}">
+
+        <h2>Education</h2>
+
+        <div class="education-item"
+             th:each="edu : ${educationList}">
+
+            <div class="education-heading">
+
+                <div class="education-left">
+
+                    <h3 th:text="${edu.institution}"></h3>
+
+                    <p th:text="${edu.degree}"></p>
+
+                </div>
+
+                <div class="education-right">
+
+                    <p class="education-years"
+                       th:text="${edu.endYear}">
+                    </p>
+
+                    <p th:if="${edu.description != null}"
+                       th:text="${edu.description}">
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(skillList)}">
+
+        <h2>Technical Skills</h2>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Programming Languages'])}">
+            <strong>Programming Languages:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Programming Languages'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Web Technologies'])}">
+            <strong>Web Technologies:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Web Technologies'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Backend Technologies'])}">
+            <strong>Backend Technologies:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Backend Technologies'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Frameworks'])}">
+            <strong>Frameworks:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Frameworks'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Database'])}">
+            <strong>Database:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Database'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Servers'])}">
+            <strong>Servers:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Servers'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Version Control'])}">
+            <strong>Version Control:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Version Control'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'IDEs'])}">
+            <strong>IDEs:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'IDEs'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Tools'])}">
+            <strong>Tools:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Tools'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Operating Systems'])}">
+            <strong>Operating Systems:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Operating Systems'].![skillName], ', ')}"></span>
+        </div>
+
+        <div class="skill-category"
+             th:if="${not #lists.isEmpty(skillList.?[skillCategory == 'Office Tools'])}">
+            <strong>Office Tools:</strong>
+            <span th:text="${#strings.listJoin(skillList.?[skillCategory == 'Office Tools'].![skillName], ', ')}"></span>
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(experienceList)}">
+
+        <h2>Experience</h2>
+
+        <div class="experience-item"
+             th:each="exp : ${experienceList}">
+
+            <div class="experience-heading">
+
+                <h3 th:text="${exp.jobTitle}"></h3>
+
+                <span class="experience-dates"
+                      th:text="${exp.startDate + ' - ' + exp.endDate}">
+                </span>
+
+            </div>
+
+            <p>
+                <strong th:text="${exp.companyName}"></strong>
+
+                <span th:if="${exp.employmentType != null}"
+                      th:text="${' | ' + exp.employmentType}">
+                </span>
+            </p>
+
+            <p class="sub-details"
+               th:if="${exp.location != null}"
+               th:text="${exp.location}">
+            </p>
+
+            <p th:if="${exp.jobDescription != null}"
+               th:text="${exp.jobDescription}">
+            </p>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(projectList)}">
+
+        <h2>Projects</h2>
+
+        <div class="project-item"
+             th:each="project : ${projectList}">
+
+            <div class="project-heading">
+
+                <h3 th:text="${project.projectTitle}"></h3>
+
+                <div class="project-links">
+
+                    <a th:if="${project.githubLink != null and !#strings.isEmpty(project.githubLink)}"
+                       th:href="${project.githubLink}"
+                       target="_blank">
+                        GitHub
+                    </a>
+
+                    <a th:if="${project.projectLink != null and !#strings.isEmpty(project.projectLink)}"
+                       th:href="${project.projectLink}"
+                       target="_blank">
+                        Live Project
+                    </a>
+
+                </div>
+            </div>
+
+            <p class="technologies"
+               th:if="${project.technologies != null}"
+               th:text="${project.technologies}">
+            </p>
+
+            <p class="project-description"
+               th:if="${project.projectDescription != null}"
+               th:text="${project.projectDescription}">
+            </p>
+
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(certificationList)}">
+
+        <h2>Certifications</h2>
+
+        <div class="certification-item"
+             th:each="cert : ${certificationList}">
+
+            <p>
+                <strong th:text="${cert.certificationName}"></strong>
+                <span> - </span>
+                <span th:text="${cert.issuingOrganization}"></span>
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ACCOMPLISHMENTS -->
+    <section class="section"
+             th:if="${not #lists.isEmpty(accomplishmentList)}">
+
+        <h2>Accomplishments</h2>
+
+        <div class="accomplishment-item"
+             th:each="item : ${accomplishmentList}">
+
+            <h3 th:text="${item.accomplishmentTitle}"></h3>
+
+            <p th:if="${item.accomplishmentDescription != null and !#strings.isEmpty(item.accomplishmentDescription)}"
+               th:text="${item.accomplishmentDescription}">
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="action-buttons">
+
+    <button type="button" onclick="window.print()">
+        Download / Save as PDF
+    </button>
+
+    <a th:href="@{/dashboard}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

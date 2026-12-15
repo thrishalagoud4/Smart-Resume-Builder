@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Experience | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+
+        .experience-container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .experience-card,
+        .saved-experience {
+            background: #ffffff;
+            padding: 30px;
+            margin-top: 25px;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .experience-container h1,
+        .experience-container h2 {
+            color: #172554;
+        }
+
+        .experience-card textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .experience-card textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .saved-experience h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .saved-experience p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .section-heading {
+            margin-top: 35px;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 18px;
+            background: #2563eb;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">ResumeBuilder.</div>
+
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+
+    </nav>
+
+    <div class="experience-container">
+
+        <h1>Work Experience</h1>
+
+        <p class="subtitle">
+            Add your internships, work experience and professional achievements.
+            If you are a fresher, you can skip this section.
+        </p>
+
+        <!-- EXPERIENCE FORM -->
+
+        <div class="experience-card">
+
+            <form th:action="@{/resume/{resumeId}/experience/save(resumeId=${resume.resumeId})}"
+                  th:object="${experience}"
+                  method="post">
+
+                <!-- Hidden Experience ID -->
+                <input type="hidden" th:field="*{experienceId}">
+
+                <div class="form-group">
+
+                    <label>Job Title</label>
+
+                    <input type="text"
+                           th:field="*{jobTitle}"
+                           placeholder="Example: Java Developer Intern">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Company Name</label>
+
+                    <input type="text"
+                           th:field="*{companyName}"
+                           placeholder="Enter company name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Employment Type</label>
+
+                    <select th:field="*{employmentType}"
+                            style="width:100%; padding:14px; border:1px solid #dbe2ea; border-radius:9px;">
+
+                        <option value="">Select employment type</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Location</label>
+
+                    <input type="text"
+                           th:field="*{location}"
+                           placeholder="Enter work location">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Start Date</label>
+
+                    <input type="date" th:field="*{startDate}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>End Date</label>
+
+                    <input type="date" th:field="*{endDate}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Job Description</label>
+
+                    <textarea th:field="*{jobDescription}"
+                              rows="5"
+                              placeholder="Describe your responsibilities and achievements"></textarea>
+
+                </div>
+
+                <!-- Dynamic Submit Button -->
+
+                <button type="submit"
+                        class="btn"
+                        th:text="${experience.experienceId > 0} ? 'Update Experience' : 'Add Experience'">
+
+                    Add Experience
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- SAVED EXPERIENCE DETAILS -->
+
+        <h2 class="section-heading">Saved Experience Details</h2>
+
+        <div th:if="${#lists.isEmpty(experienceList)}">
+
+            <p class="subtitle">
+                No experience details added yet.
+            </p>
+
+        </div>
+
+        <div th:each="item : ${experienceList}"
+             class="saved-experience">
+
+            <h3 th:text="${item.jobTitle}"></h3>
+
+            <p th:text="${item.companyName}"></p>
+
+            <p th:text="${item.employmentType}"></p>
+
+            <p th:text="${item.location}"></p>
+
+            <p>
+                <span th:text="${item.startDate}"></span>
+                -
+                <span th:text="${item.endDate}"></span>
+            </p>
+
+            <p th:text="${item.jobDescription}"></p>
+
+            <!-- Edit Experience Button -->
+
+            <a th:href="@{/resume/{resumeId}/experience/edit/{experienceId}
+                (resumeId=${resume.resumeId}, experienceId=${item.experienceId})}"
+               class="edit-btn">
+
+                Edit Experience
+
+            </a>
+
+        </div>
+
+        <!-- CONTINUE TO SKILLS -->
+
+        <a th:href="@{/resume/{resumeId}/skills(resumeId=${resume.resumeId})}"
+           class="next-btn">
+
+            Continue to Skills →
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

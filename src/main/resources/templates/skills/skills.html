@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skills | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+
+        .skills-container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .skills-card,
+        .saved-skill {
+            background: #ffffff;
+            padding: 28px;
+            margin-top: 22px;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .skills-container h1,
+        .skills-container h2 {
+            color: #172554;
+        }
+
+        .saved-skill h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .saved-skill p {
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #7c3aed;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .edit-btn:hover {
+            background: #6d28d9;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .skills-card select,
+        .skills-card input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .skills-card select:focus,
+        .skills-card input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">ResumeBuilder.</div>
+
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <div class="skills-container">
+
+        <h1>Technical Skills</h1>
+
+        <p class="subtitle">
+            Add your technical skills and proficiency levels.
+        </p>
+
+
+        <!-- ADD / UPDATE SKILL FORM -->
+
+        <div class="skills-card">
+
+            <form th:action="@{/resume/{resumeId}/skills/save(resumeId=${resume.resumeId})}"
+                  th:object="${skill}"
+                  method="post">
+
+                <!-- Hidden Skill ID -->
+
+                <input type="hidden" th:field="*{skillId}">
+
+
+                <!-- SKILL NAME -->
+
+                <div class="form-group">
+
+                    <label>Skill Name</label>
+
+                    <input type="text"
+                           th:field="*{skillName}"
+                           placeholder="Example: Java, MySQL, Spring Boot"
+                           required>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY -->
+
+                <div class="form-group">
+
+                    <label>Skill Category</label>
+
+                    <select th:field="*{skillCategory}" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Programming Languages">
+                            Programming Languages
+                        </option>
+
+                        <option value="Web Technologies">
+                            Web Technologies
+                        </option>
+
+                        <option value="Backend Technologies">
+                            Backend Technologies
+                        </option>
+
+                        <option value="Frameworks">
+                            Frameworks
+                        </option>
+
+                        <option value="Database">
+                            Database
+                        </option>
+
+                        <option value="Servers">
+                            Servers
+                        </option>
+
+                        <option value="Version Control">
+                            Version Control
+                        </option>
+
+                        <option value="IDEs">
+                            IDEs
+                        </option>
+
+                        <option value="Tools">
+                            Tools
+                        </option>
+
+                        <option value="Operating Systems">
+                            Operating Systems
+                        </option>
+
+                        <option value="Office Tools">
+                            Office Tools
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PROFICIENCY LEVEL -->
+
+                <div class="form-group">
+
+                    <label>Proficiency Level</label>
+
+                    <select th:field="*{proficiency}" required>
+
+                        <option value="">Select Level</option>
+
+                        <option value="Beginner">Beginner</option>
+
+                        <option value="Intermediate">Intermediate</option>
+
+                        <option value="Advanced">Advanced</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ADD / UPDATE BUTTON -->
+
+                <button type="submit"
+                        class="btn"
+                        th:text="${skill.skillId > 0} ? 'Update Skill' : 'Add Skill'">
+
+                    Add Skill
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SAVED SKILLS -->
+
+        <h2 style="margin-top: 35px;">Saved Skills</h2>
+
+
+        <div th:if="${#lists.isEmpty(skillList)}">
+
+            <p class="subtitle">
+                No skills added yet.
+            </p>
+
+        </div>
+
+
+        <div th:each="item : ${skillList}"
+             class="saved-skill">
+
+            <h3 th:text="${item.skillName}"></h3>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${item.skillCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Proficiency:</strong>
+                <span th:text="${item.proficiency}"></span>
+            </p>
+
+
+            <!-- EDIT SKILL BUTTON -->
+
+            <a th:href="@{/resume/{resumeId}/skills/edit/{skillId}
+                       (resumeId=${resume.resumeId}, skillId=${item.skillId})}"
+               class="edit-btn">
+
+                Edit Skill
+
+            </a>
+
+        </div>
+
+
+        <!-- CONTINUE BUTTON -->
+
+        <a th:href="@{/resume/{resumeId}/projects(resumeId=${resume.resumeId})}"
+           class="next-btn">
+
+            Continue to Projects →
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">ResumeBuilder.</div>
+
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Dashboard Container -->
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <div class="dashboard-header">
+
+            <h1>
+                Welcome, <span th:text="${user.name}"></span>!
+            </h1>
+
+            <p>
+                Manage your resumes and discover new career opportunities.
+            </p>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+
+            <!-- Create Resume -->
+            <div class="dashboard-card">
+
+                <h3>Create Resume</h3>
+
+                <p>
+                    Create a professional resume with your personal
+                    and educational details.
+                </p>
+
+                <a th:href="@{/resume/create}">
+                    Get Started →
+                </a>
+
+            </div>
+
+
+            <!-- My Resumes -->
+            <div class="dashboard-card">
+
+                <h3>My Resumes</h3>
+
+                <p>
+                    View and manage all your created resumes
+                    in one place.
+                </p>
+
+                <a th:href="@{/my-resumes}">
+                    View Resumes →
+                </a>
+
+            </div>
+
+
+            <!-- Generate Resume -->
+            <div class="dashboard-card">
+
+                <h3>Generate Resume</h3>
+
+                <p>
+                    Preview your completed resume and download
+                    it as a professional PDF.
+                </p>
+
+                <a th:href="@{/my-resumes}">
+                    Generate Resume →
+                </a>
+
+            </div>
+
+
+            <!-- Choose Resume Template -->
+            <div class="dashboard-card">
+
+                <h3>Choose Resume Template</h3>
+
+                <p>
+                    Select from professional resume designs
+                    including Modern Blue, Two Column,
+                    Minimalist and Classic templates.
+                </p>
+
+                <a th:href="@{/my-resumes}">
+                    Choose Template →
+                </a>
+
+            </div>
+
+
+            <!-- Job Matcher -->
+            <div class="dashboard-card">
+
+                <h3>Job Matcher</h3>
+
+                <p>
+                    Analyze job descriptions and discover
+                    matching and missing skills.
+                </p>
+
+                <a th:href="@{/job-matcher}">
+                    Analyze Jobs →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Logout Button -->
+        <a th:href="@{/logout}" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</body>
+</html>

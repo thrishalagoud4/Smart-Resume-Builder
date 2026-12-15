@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Resumes</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            color: #172554;
+        }
+
+        .create-btn,
+        .view-btn,
+        .project-btn,
+        .template-btn {
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+            border: none;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .resume-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .resume-card h2 {
+            color: #1e40af;
+            font-size: 21px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .resume-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .resume-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .view-btn {
+            background: #2563eb;
+        }
+
+        .edit-btn {
+            background: #7c3aed;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+        }
+
+        .project-btn {
+            background: #0f766e;
+        }
+
+        .template-btn {
+            background: #0891b2;
+        }
+
+        .view-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .edit-btn:hover {
+            background: #6d28d9;
+        }
+
+        .project-btn:hover {
+            background: #115e59;
+        }
+
+        .template-btn:hover {
+            background: #0e7490;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .resume-actions form {
+            margin: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+            <h1>My Resumes</h1>
+            <p>Manage and view all your created resumes.</p>
+        </div>
+
+        <a th:href="@{/resume/create}" class="create-btn">
+            + Create New Resume
+        </a>
+
+    </div>
+
+
+    <!-- RESUME LIST -->
+    <div class="resume-grid"
+         th:if="${!#lists.isEmpty(resumeList)}">
+
+        <div class="resume-card"
+             th:each="resume : ${resumeList}">
+
+            <h2 th:text="${resume.fullName}">
+                Resume Name
+            </h2>
+
+            <p th:text="${resume.email}">Email</p>
+
+            <p th:text="${resume.phone}">Phone</p>
+
+
+            <div class="resume-actions">
+
+                <!-- VIEW RESUME -->
+                <a th:href="@{/resume/{id}/preview(id=${resume.resumeId})}"
+                   class="view-btn">
+                    View Resume
+                </a>
+
+
+                <!-- CHOOSE TEMPLATE -->
+                <a th:href="@{/resume/{id}/choose-template(id=${resume.resumeId})}"
+                   class="template-btn">
+                    Choose Template
+                </a>
+
+
+                <!-- EDIT PERSONAL INFORMATION -->
+                <a th:href="@{/resume/edit/{id}(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Resume
+                </a>
+
+
+                <!-- EDIT EDUCATION -->
+                <a th:href="@{/resume/{id}/education(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Education
+                </a>
+
+
+                <!-- EDIT EXPERIENCE -->
+                <a th:href="@{/resume/{id}/experience(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Experience
+                </a>
+
+
+                <!-- EDIT SKILLS -->
+                <a th:href="@{/resume/{id}/skills(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Skills
+                </a>
+
+
+                <!-- EDIT PROJECTS -->
+                <a th:href="@{/resume/{id}/projects(id=${resume.resumeId})}"
+                   class="project-btn">
+                    Edit Projects
+                </a>
+
+
+                <!-- EDIT CERTIFICATIONS -->
+                <a th:href="@{/resume/{id}/certifications(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Certifications
+                </a>
+
+
+                <!-- EDIT ACCOMPLISHMENTS -->
+                <a th:href="@{/resume/{id}/accomplishments(id=${resume.resumeId})}"
+                   class="edit-btn">
+                    Edit Accomplishments
+                </a>
+
+
+                <!-- ADD PROJECTS -->
+                <a th:href="@{/resume/{id}/projects(id=${resume.resumeId})}"
+                   class="project-btn">
+                    Add Projects
+                </a>
+
+
+                <!-- DELETE RESUME -->
+                <form th:action="@{/resume/delete/{id}(id=${resume.resumeId})}"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this resume?');">
+
+                    <button type="submit" class="delete-btn">
+                        Delete Resume
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EMPTY MESSAGE -->
+    <div class="empty-message"
+         th:if="${#lists.isEmpty(resumeList)}">
+
+        <h2>No Resumes Created Yet</h2>
+
+        <p>Start building your professional resume today.</p>
+
+        <a th:href="@{/resume/create}" class="create-btn">
+            Create Your First Resume
+        </a>
+
+    </div>
+
+
+    <!-- BACK TO DASHBOARD -->
+    <a th:href="@{/dashboard}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

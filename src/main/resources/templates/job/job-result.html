@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Match Results | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #172554;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .match-score {
+            text-align: center;
+        }
+
+        .percentage {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 15px 0;
+        }
+
+        .progress {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #16a34a;
+            border-radius: 20px;
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .matched {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .suggestion {
+            background: #eff6ff;
+            padding: 13px;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-text {
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Job Match Results</h1>
+        <p>Here is your resume analysis for the selected job.</p>
+    </div>
+
+
+    <!-- SELECTED RESUME -->
+
+    <div class="card">
+
+        <h2>Resume Details</h2>
+
+        <p>
+            <strong>Candidate Name:</strong>
+            <span th:text="${resume.fullName}"></span>
+        </p>
+
+        <p>
+            <strong>Resume ID:</strong>
+            <span th:text="${resume.resumeId}"></span>
+        </p>
+
+    </div>
+
+
+    <!-- MATCH PERCENTAGE -->
+
+    <div class="card match-score">
+
+        <h2>Overall Job Match</h2>
+
+        <div class="percentage"
+             th:text="${result.matchPercentage + '%'}">
+            0%
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-fill"
+                 th:style="'width:' + ${result.matchPercentage} + '%'">
+            </div>
+
+        </div>
+
+        <p>
+            Your resume matches
+            <strong th:text="${result.matchPercentage + '%'}"></strong>
+            of the detected technical skills in this job description.
+        </p>
+
+    </div>
+
+
+    <!-- MATCHED SKILLS -->
+
+    <div class="card">
+
+        <h2>Matching Skills</h2>
+
+        <div class="skill-list"
+             th:if="${!#lists.isEmpty(result.matchedSkills)}">
+
+            <span class="skill matched"
+                  th:each="skill : ${result.matchedSkills}"
+                  th:text="${skill}">
+            </span>
+
+        </div>
+
+        <p class="empty-text"
+           th:if="${#lists.isEmpty(result.matchedSkills)}">
+
+            No matching skills found.
+
+        </p>
+
+    </div>
+
+
+    <!-- MISSING SKILLS -->
+
+    <div class="card">
+
+        <h2>Missing Skills</h2>
+
+        <div class="skill-list"
+             th:if="${!#lists.isEmpty(result.missingSkills)}">
+
+            <span class="skill missing"
+                  th:each="skill : ${result.missingSkills}"
+                  th:text="${skill}">
+            </span>
+
+        </div>
+
+        <p class="empty-text"
+           th:if="${#lists.isEmpty(result.missingSkills)}">
+
+            No missing skills detected.
+
+        </p>
+
+    </div>
+
+
+    <!-- IMPROVEMENT SUGGESTIONS -->
+
+    <div class="card">
+
+        <h2>Improvement Suggestions</h2>
+
+        <div th:each="suggestion : ${result.suggestions}"
+             class="suggestion">
+
+            <span th:text="${suggestion}"></span>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOB DESCRIPTION -->
+
+    <div class="card">
+
+        <h2>Analyzed Job Description</h2>
+
+        <p style="white-space: pre-wrap;"
+           th:text="${jobDescription}">
+        </p>
+
+    </div>
+
+
+    <a th:href="@{/job-matcher}" class="back-btn">
+        Analyze Another Job
+    </a>
+
+    <a th:href="@{/dashboard}"
+       class="back-btn"
+       style="margin-left: 10px;">
+        Dashboard
+    </a>
+
+</div>
+
+
+<!-- MISSING SKILLS WITH CHECKBOXES -->
+
+<div class="card">
+
+    <h2>Missing Skills</h2>
+
+    <p>Select only the skills you genuinely know.</p>
+
+    <form th:action="@{/job-matcher/add-skills}" method="post">
+
+        <input type="hidden"
+               name="resumeId"
+               th:value="${resume.resumeId}">
+
+        <div th:if="${!#lists.isEmpty(result.missingSkills)}">
+
+            <div th:each="skill : ${result.missingSkills}"
+                 style="margin: 15px 0;">
+
+                <label style="display:flex; align-items:center; gap:10px;">
+
+                    <input type="checkbox"
+                           name="selectedSkills"
+                           th:value="${skill}">
+
+                    <span th:text="${skill}"></span>
+
+                </label>
+
+            </div>
+
+            <div style="margin-top:20px;">
+
+                <label for="proficiency">Select Proficiency Level:</label>
+
+                <select name="proficiency" id="proficiency" required
+                        style="padding:10px; margin-top:8px; width:100%;">
+
+                    <option value="">Select Level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="back-btn"
+                    style="border:none; cursor:pointer; margin-top:20px;">
+
+                Add Selected Skills to Resume
+
+            </button>
+
+        </div>
+
+        <p th:if="${#lists.isEmpty(result.missingSkills)}">
+            No missing skills detected!
+        </p>
+
+    </form>
+
+</div>
+
+
+</body>
+</html>

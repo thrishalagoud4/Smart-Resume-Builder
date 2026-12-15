@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Matcher | Smart Resume Builder</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #172554;
+        }
+
+        .matcher-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 220px;
+            resize: vertical;
+        }
+
+        .analyze-btn {
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .analyze-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .info {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            color: #1e40af;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Job Matcher</h1>
+        <p>Check how well your resume matches a job description.</p>
+    </div>
+
+    <div class="matcher-card">
+
+        <div class="info">
+            Select your saved resume and paste the job description.
+            Our system will compare your technical skills and show
+            matching skills, missing skills and improvement suggestions.
+        </div>
+
+        <form th:action="@{/job-matcher/analyze}" method="post">
+
+            <div class="form-group">
+
+                <label>Select Your Resume</label>
+
+                <select name="resumeId" required>
+
+                    <option value="">-- Select Resume --</option>
+
+                    <option th:each="resume : ${resumeList}"
+                            th:value="${resume.resumeId}"
+                            th:text="${resume.fullName + ' - Resume ' + resume.resumeId}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Paste Job Description</label>
+
+                <textarea name="jobDescription"
+                          placeholder="Paste the complete job description here..."
+                          required></textarea>
+
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                Analyze Job Match
+            </button>
+
+        </form>
+
+        <a th:href="@{/dashboard}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

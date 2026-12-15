@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certifications | Smart Resume Builder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h1, h2 {
+            color: #172554;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 20px;
+            border-bottom: 1px solid #dbeafe;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, .btn {
+            display: inline-block;
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .edit-btn {
+            background: #7c3aed;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .certification-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 0;
+        }
+
+        .certification-item:last-child {
+            border-bottom: none;
+        }
+
+        .certification-item p {
+            color: #475569;
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Certifications</h1>
+
+    <div class="card">
+
+        <h2>Add Your Certification</h2>
+
+        <form th:action="@{/resume/{id}/certifications/save(id=${resume.resumeId})}"
+              th:object="${certification}"
+              method="post">
+
+            <input type="hidden" th:field="*{certificationId}">
+
+            <label>Certification Name *</label>
+            <input type="text"
+                   th:field="*{certificationName}"
+                   placeholder="Example: Java Programming Certification"
+                   required>
+
+            <label>Issuing Organization *</label>
+            <input type="text"
+                   th:field="*{issuingOrganization}"
+                   placeholder="Example: Oracle, Infosys, Coursera"
+                   required>
+
+            <label>Issue Date</label>
+            <input type="date" th:field="*{issueDate}">
+
+            <label>Credential ID</label>
+            <input type="text"
+                   th:field="*{credentialId}"
+                   placeholder="Enter credential ID">
+
+            <label>Credential URL</label>
+            <input type="url"
+                   th:field="*{credentialUrl}"
+                   placeholder="https://example.com/certificate">
+
+            <button type="submit"
+                    th:text="${certification.certificationId > 0}
+                    ? 'Update Certification' : 'Add Certification'">
+                Add Certification
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>My Certifications</h2>
+
+        <div th:if="${#lists.isEmpty(certificationList)}">
+            <p>No certifications added yet.</p>
+        </div>
+
+        <div class="certification-item"
+             th:each="item : ${certificationList}">
+
+            <h3 th:text="${item.certificationName}"></h3>
+
+            <p>
+                <strong>Organization:</strong>
+                <span th:text="${item.issuingOrganization}"></span>
+            </p>
+
+            <p th:if="${item.issueDate != null}">
+                <strong>Issue Date:</strong>
+                <span th:text="${item.issueDate}"></span>
+            </p>
+
+            <p th:if="${item.credentialId != null}">
+                <strong>Credential ID:</strong>
+                <span th:text="${item.credentialId}"></span>
+            </p>
+
+            <p th:if="${item.credentialUrl != null}">
+                <a th:href="${item.credentialUrl}"
+                   target="_blank">View Certificate</a>
+            </p>
+
+            <div class="actions">
+
+                <a class="btn edit-btn"
+                   th:href="@{/resume/{resumeId}/certifications/edit/{certificationId}
+                   (resumeId=${resume.resumeId},
+                    certificationId=${item.certificationId})}">
+                    Edit
+                </a>
+
+                <form th:action="@{/resume/{resumeId}/certifications/delete/{certificationId}
+                      (resumeId=${resume.resumeId},
+                       certificationId=${item.certificationId})}"
+                      method="post">
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style="text-align:center;">
+        <a class="btn"
+           th:href="@{/my-resumes}">
+            Back to My Resumes
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

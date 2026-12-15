@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Resume Template</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263449;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #173b70;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 35px;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .template-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .template-preview {
+            height: 310px;
+            background: #fff;
+            border: 1px solid #dce3ed;
+            padding: 22px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .template-preview h3 {
+            text-align: center;
+            font-family: Georgia, serif;
+            margin-bottom: 8px;
+        }
+
+        .template-preview p {
+            font-size: 10px;
+            margin: 7px 0;
+            color: #444;
+        }
+
+        .template-preview hr {
+            margin: 10px 0;
+            border: 0;
+            border-top: 1px solid #888;
+        }
+
+        .template-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .template-card .description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .select-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 11px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .select-btn:hover {
+            background: #1746a2;
+        }
+
+        .modern h3 {
+            color: #2563eb;
+            text-align: left;
+            font-family: Arial, sans-serif;
+        }
+
+        .modern hr {
+            border-top: 3px solid #2563eb;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 35% 65%;
+            gap: 10px;
+        }
+
+        .two-column .side {
+            background: #edf3fc;
+            padding: 10px;
+        }
+
+        .two-column .main {
+            padding: 5px;
+        }
+
+        .minimal h3 {
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 15px;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Choose Your Resume Template</h1>
+
+    <p class="subtitle">
+        Select a professional design for your resume.
+    </p>
+
+    <div class="template-grid">
+
+        <!-- TEMPLATE 1 -->
+        <div class="template-card">
+
+            <div class="template-preview">
+                <h3>YOUR NAME</h3>
+                <p style="text-align:center;">Email | Phone | LinkedIn | GitHub</p>
+                <hr>
+
+                <p><b>CAREER OBJECTIVE</b></p>
+                <p>Motivated software developer with knowledge of Java and Spring Boot.</p>
+
+                <hr>
+                <p><b>EDUCATION</b></p>
+                <p>B.Tech - Information Technology</p>
+
+                <hr>
+                <p><b>TECHNICAL SKILLS</b></p>
+                <p>Java | Spring Boot | MySQL | HTML | CSS</p>
+
+                <hr>
+                <p><b>PROJECTS</b></p>
+                <p>Project details and description</p>
+            </div>
+
+            <h2>1. Professional Classic</h2>
+            <p class="description">
+                Traditional black-and-white resume with a clean professional layout.
+            </p>
+
+            <a th:href="@{/resume/{id}/preview(id=${resume.resumeId},template=1)}"
+               class="select-btn">Choose Template</a>
+
+        </div>
+
+
+        <!-- TEMPLATE 2 -->
+        <div class="template-card">
+
+            <div class="template-preview modern">
+                <h3>YOUR NAME</h3>
+                <p>Software Developer</p>
+                <hr>
+
+                <p><b>PROFILE</b></p>
+                <p>Career objective and professional summary.</p>
+
+                <hr>
+                <p><b>EDUCATION</b></p>
+                <p>B.Tech - Information Technology</p>
+
+                <hr>
+                <p><b>SKILLS</b></p>
+                <p>Java | Spring Boot | MySQL</p>
+
+                <hr>
+                <p><b>EXPERIENCE</b></p>
+                <p>Internship details</p>
+            </div>
+
+            <h2>2. Modern Blue</h2>
+            <p class="description">
+                Modern blue headings and a fresh professional appearance.
+            </p>
+
+            <a th:href="@{/resume/{id}/preview(id=${resume.resumeId},template=2)}"
+               class="select-btn">Choose Template</a>
+
+        </div>
+
+
+        <!-- TEMPLATE 3 -->
+        <div class="template-card">
+
+            <div class="template-preview two-column">
+
+                <div class="side">
+                    <h3 style="font-size:14px;">YOUR NAME</h3>
+                    <hr>
+                    <p><b>CONTACT</b></p>
+                    <p>Email</p>
+                    <p>Phone</p>
+                    <hr>
+                    <p><b>SKILLS</b></p>
+                    <p>Java</p>
+                    <p>MySQL</p>
+                </div>
+
+                <div class="main">
+                    <p><b>PROFILE</b></p>
+                    <p>Professional summary goes here.</p>
+                    <hr>
+                    <p><b>EDUCATION</b></p>
+                    <p>B.Tech - Information Technology</p>
+                    <hr>
+                    <p><b>PROJECTS</b></p>
+                    <p>Project details go here.</p>
+                    <hr>
+                    <p><b>EXPERIENCE</b></p>
+                    <p>Internship details.</p>
+                </div>
+
+            </div>
+
+            <h2>3. Two-Column</h2>
+            <p class="description">
+                Sidebar for contact and skills with main content beside it.
+            </p>
+
+            <a th:href="@{/resume/{id}/preview(id=${resume.resumeId},template=3)}"
+               class="select-btn">Choose Template</a>
+
+        </div>
+
+
+        <!-- TEMPLATE 4 -->
+        <div class="template-card">
+
+            <div class="template-preview minimal">
+                <h3>YOUR NAME</h3>
+                <p style="text-align:center;">Software Developer</p>
+                <hr>
+
+                <p><b>SUMMARY</b></p>
+                <p>Simple and concise professional summary.</p>
+
+                <hr>
+                <p><b>EDUCATION</b></p>
+                <p>B.Tech - Information Technology</p>
+
+                <hr>
+                <p><b>SKILLS</b></p>
+                <p>Java, Spring Boot, MySQL</p>
+
+                <hr>
+                <p><b>PROJECTS</b></p>
+                <p>Project details</p>
+            </div>
+
+            <h2>4. Minimalist</h2>
+            <p class="description">
+                Simple, elegant layout with minimal styling and spacing.
+            </p>
+
+            <a th:href="@{/resume/{id}/preview(id=${resume.resumeId},template=4)}"
+               class="select-btn">Choose Template</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
